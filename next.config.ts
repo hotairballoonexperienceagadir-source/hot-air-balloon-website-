@@ -32,6 +32,13 @@ const nextConfig: NextConfig = {
     return [
       { source: "/en", destination: "/", permanent: true },
       { source: "/en/:path*", destination: "/", permanent: true },
+      /* The former Prices pages (removed 2026-12-10, owner decision) point
+       * to the Marrakech page of the same language. statusCode 301 on
+       * purpose: `permanent: true` would answer 308. */
+      { source: "/prices", destination: "/marrakech-flights/", statusCode: 301 },
+      { source: "/fr/prix", destination: "/fr/montgolfiere-marrakech/", statusCode: 301 },
+      { source: "/de/preise", destination: "/de/ballonfahrt-marrakesch/", statusCode: 301 },
+      { source: "/es/precios", destination: "/es/globo-aerostatico-marrakech/", statusCode: 301 },
     ];
   },
   typescript: {

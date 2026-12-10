@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { en } from "@/lib/i18n/dictionaries/en";
 import { en as enContent } from "@/lib/i18n/content/en";
 import { MarrakechPage } from "@/components/site/MarrakechPage";
+import { priceDescription, priceTitle } from "@/lib/i18n/price-seo";
 
 /* The English Marrakech page at "/marrakech-flights" (URL unchanged).
  * This metadata is the EXACT original Marrakech metadata, untouched. */
 export const metadata: Metadata = {
-  title: "Hot Air Balloon Marrakech | Sunrise Flights Over the Palmeraie Desert",
-  description:
-    "Sunrise hot air balloon flights in Marrakech by our Agadir based licensed team. Fly over the Palmeraie desert with Atlas mountain views, Berber breakfast and flight certificate. Book on WhatsApp.",
+  /* Price intent title + description (owner approved 2026-12-10), numbers
+   * from site.ts. Absolute title: the brand suffix would exceed ~65 chars. */
+  title: { absolute: priceTitle("marrakech", "en") },
+  description: priceDescription("marrakech", "en"),
   keywords: [
     "hot air balloon marrakech",
     "marrakech balloon flight",
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Hot Air Balloon Experience Agadir",
-    title: "Hot Air Balloon Marrakech | Sunrise Flights Over the Palmeraie Desert",
+    title: priceTitle("marrakech", "en"),
     description:
       "Sunrise hot air balloon flights in Marrakech over the Palmeraie desert, operated by our Agadir based licensed team. Book directly on WhatsApp.",
     images: [

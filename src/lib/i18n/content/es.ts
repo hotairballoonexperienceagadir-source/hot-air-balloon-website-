@@ -2,6 +2,7 @@ import type { SiteContent } from "../types";
 import { waLink, type Offer, type OfferFeature } from "@/lib/site";
 import type { GalleryItem } from "@/lib/gallery";
 import { agadirOffers, marrakechOffers } from "@/lib/site";
+import { priceFaq } from "../price-seo";
 
 /**
  * Spanish site content.
@@ -376,6 +377,8 @@ export const es: SiteContent = {
         },
       ],
       faqs: [
+        /* Price FAQ at the top (owner decision 2026-12-10), prices from site.ts. */
+        priceFaq("agadir", "es"),
         {
           q: "¿A qué hora es la recogida en el hotel en Agadir?",
           a: "La recogida en tu hotel de Agadir tiene lugar a primera hora de la mañana, entre las 04:00 y las 05:00, según la temporada y la ubicación de tu hotel. Toda la experiencia termina alrededor de las 10:00 con el traslado de vuelta a tu hotel.",
@@ -485,7 +488,7 @@ export const es: SiteContent = {
        * volver a ser idénticos (corrección del propietario, 2026-11-22). */
       heroText:
         "Nuestro segundo destino, gestionado por el mismo equipo de Agadir. Despega desde el desierto a las puertas de la ciudad roja y mira cómo el Atlas se tiñe de dorado al amanecer.",
-      packagesHeadline: "Elige tu paseo en globo en Marrakech",
+      packagesHeadline: "Precios globo aerostático Marrakech",
       intro:
         "Desde un vuelo compartido al amanecer por 999 MAD por persona hasta un globo totalmente privado con desayuno servido en el aire, elige la mañana que más te guste. Un paseo en globo aerostático en Marrakech es una de las formas más inolvidables de empezar el día.",
       launchSite: "Zona de despegue en el desierto, a unos 30 minutos del centro de Marrakech",
@@ -598,6 +601,8 @@ export const es: SiteContent = {
         },
       ],
       faqs: [
+        /* Price FAQ at the top (owner decision 2026-12-10), prices from site.ts. */
+        priceFaq("marrakech", "es"),
         {
           q: "¿Desde dónde despegan los vuelos en globo en Marrakech?",
           a: "Los vuelos a Marrakech despegan de nuestra zona de despegue en el desierto, a unos 30 minutos del centro de Marrakech.",

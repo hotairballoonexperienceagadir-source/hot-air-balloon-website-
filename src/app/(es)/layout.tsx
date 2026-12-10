@@ -6,16 +6,17 @@ import { es } from "@/lib/i18n/dictionaries/es";
 import { es as esContent } from "@/lib/i18n/content/es";
 import { jost, poppins } from "@/lib/fonts";
 import { siteUrl } from "@/lib/i18n/config";
+import { priceDescription, priceTitle } from "@/lib/i18n/price-seo";
 import "../globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Globo aerostático Agadir | Vuelos al amanecer sobre el valle del Souss, Marruecos",
+    /* Price intent title + description (owner approved 2026-12-10). */
+    default: priceTitle("agadir", "es"),
     template: "%s | Hot Air Balloon Experience Agadir",
   },
-  description:
-    "Vuelos en globo aerostático al amanecer en Agadir, Marruecos. Vuela sobre el valle del Souss y las montañas del Atlas, disfruta de un desayuno bereber en una jaima caïdal y recibe tu certificado de vuelo. Reserva por WhatsApp.",
+  description: priceDescription("agadir", "es"),
   keywords: [
     "globo aerostático agadir",
     "paseo en globo agadir",
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
     siteName: "Hot Air Balloon Experience Agadir",
     locale: "es_ES",
     alternateLocale: ["en_US", "fr_FR", "de_DE"],
-    title: "Globo aerostático Agadir | Vuelos al amanecer sobre el valle del Souss",
+    title: priceTitle("agadir", "es"),
     description:
       "Vuelos en globo al amanecer en Agadir. Vuela sobre el valle del Souss y el Atlas, con desayuno bereber en una jaima caïdal incluido. Reserva directamente por WhatsApp.",
     images: [{ url: "/images/hero-agadir.webp", width: 1672, height: 941, alt: "Globos aerostáticos al amanecer sobre el valle del Souss cerca de Agadir" }],

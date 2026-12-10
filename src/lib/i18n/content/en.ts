@@ -17,6 +17,7 @@ import {
 } from "@/lib/site";
 import { galleryItems } from "@/lib/gallery";
 import { marrakechGalleryItems } from "@/lib/marrakech-gallery";
+import { priceFaq } from "../price-seo";
 
 /**
  * English site content.
@@ -36,7 +37,9 @@ export const en: SiteContent = {
       launchSite: cities.agadir.launchSite,
       offers: agadirOffers,
       timeline: experienceSteps,
-      faqs,
+      /* Price FAQ at the top (owner decision 2026-12-10), prices from site.ts.
+       * The approved site.ts FAQ list follows unchanged. */
+      faqs: [priceFaq("agadir", "en"), ...faqs],
       waMessage: defaultWaMessage,
       faqWaMessage: "Hello! I have a question about the balloon flights in Agadir.",
       stats: stats.map((stat) => ({ ...stat })),
@@ -53,12 +56,12 @@ export const en: SiteContent = {
        * from site.ts), heroText holds the hero copy. */
       heroText:
         "Our second destination, operated by the same Agadir based team. Lift off from the desert on the edge of the red city and watch the Atlas mountains turn gold at sunrise.",
-      packagesHeadline: "Choose Your Marrakech Balloon Flight",
+      packagesHeadline: "Hot Air Balloon Marrakech Prices and Packages",
       intro: cities.marrakech.intro,
       launchSite: cities.marrakech.launchSite,
       offers: marrakechOffers,
       timeline: marrakechTimeline,
-      faqs: marrakechFaqs,
+      faqs: [priceFaq("marrakech", "en"), ...marrakechFaqs],
       waMessage: marrakechWaMessage,
       faqWaMessage: "Hello! I have a question about the balloon flights in Marrakech.",
     },

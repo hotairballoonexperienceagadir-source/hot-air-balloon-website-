@@ -7,6 +7,7 @@ import { en as enContent } from "@/lib/i18n/content/en";
 import { jost, poppins } from "@/lib/fonts";
 import { AgadirHome } from "@/components/site/AgadirHome";
 import { siteUrl } from "@/lib/i18n/config";
+import { priceDescription, priceTitle } from "@/lib/i18n/price-seo";
 import "../globals.css";
 
 /* English root layout. This is the EXACT metadata of the original site root
@@ -15,11 +16,12 @@ import "../globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Hot Air Balloon Agadir | Sunrise Flights Over the Souss Valley, Morocco",
+    /* Price intent title + description (owner approved 2026-12-10), numbers
+     * from site.ts. Everything else in this metadata stays untouched. */
+    default: priceTitle("agadir", "en"),
     template: "%s | Hot Air Balloon Experience Agadir",
   },
-  description:
-    "Licensed sunrise hot air balloon flights in Agadir, Morocco. Fly over the Souss Valley and the Atlas Mountains, enjoy a Berber breakfast in a Caïdal tent and your flight certificate. Book on WhatsApp.",
+  description: priceDescription("agadir", "en"),
   keywords: [
     "hot air balloon agadir",
     "hot air balloon experience agadir",
@@ -49,7 +51,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Hot Air Balloon Experience Agadir",
-    title: "Hot Air Balloon Agadir | Sunrise Flights Over the Souss Valley",
+    title: priceTitle("agadir", "en"),
     description:
       "Licensed sunrise balloon flights in Agadir. Fly over the Souss Valley and the Atlas Mountains with a Berber breakfast in a Caïdal tent included. Book directly on WhatsApp.",
     images: [{ url: "/images/hero-agadir.webp", width: 1672, height: 941, alt: "Hot air balloons at sunrise over the Souss Valley near Agadir" }],

@@ -59,7 +59,7 @@ export const fr: Dictionary = {
     },
     packages: {
       badge: "Formules de vol en montgolfière à Agadir",
-      title: "Nos formules et tarifs de vol à Agadir",
+      title: "Prix montgolfière Agadir",
       text: "Deux façons de vivre le lever du soleil sur la vallée du Souss : notre Classic Flight en groupe restreint ou l’expérience entièrement privée. Chaque vol comprend la prise en charge à votre hôtel à Agadir, le thé de bienvenue, le vol et le petit-déjeuner berbère.",
       launchSite: "Site de décollage dans la vallée du Souss, à environ 50 minutes à 1 heure du centre d’Agadir",
       note: "Le lever du soleil sur la vallée du Souss et les panoramas sur les montagnes de l’Atlas sont inclus dans chaque vol. Les enfants à partir de 3 ans peuvent voler accompagnés d’un adulte.",
@@ -182,55 +182,6 @@ export const fr: Dictionary = {
       breadcrumbHome: "Accueil",
       breadcrumbSelf: "Vols à Marrakech",
       productNameTemplate: "{name} à Marrakech",
-    },
-  },
-
-  prices: {
-    hero: {
-      badge: "Prix | Agadir et Marrakech",
-      title: "Prix montgolfière à Agadir et Marrakech",
-      text: "Tous les prix sont indiqués par personne, en dirhams marocains (MAD). Choisissez votre destination ci-dessous et réservez votre formule sur WhatsApp.",
-    },
-    agadir: {
-      badge: "Agadir | Vallée du Souss",
-      title: "Prix des vols en montgolfière à Agadir",
-      text: "Les deux formules d’Agadir, au-dessus de la vallée du Souss.",
-    },
-    marrakech: {
-      badge: "Marrakech",
-      title: "Prix des vols en montgolfière à Marrakech",
-      text: "Les quatre formules de Marrakech, au-dessus des paysages désertiques autour de Marrakech.",
-    },
-    faq: {
-      title: "Bon à savoir avant de réserver",
-      subtitle: "Des réponses courtes aux questions que l’on nous pose le plus souvent.",
-      wa: "Bonjour ! J’ai une question sur les prix de vos vols en montgolfière.",
-      items: [
-        {
-          q: "À partir de quel âge les enfants peuvent-ils voler ?",
-          a: "Les enfants à partir de 3 ans peuvent voler accompagnés d’un adulte. Si vous voyagez avec un enfant de moins de 3 ans, écrivez-nous sur WhatsApp avant de réserver.",
-        },
-        {
-          q: "Y a-t-il une limite de poids ?",
-          a: "Jusqu’à 140 kg, vous réservez normalement. Au-delà de 140 kg, vous êtes également les bienvenus : envoyez-nous simplement un message sur WhatsApp avant de réserver.",
-        },
-        {
-          q: "La météo peut-elle annuler un vol ?",
-          a: "Oui. Le vol en montgolfière dépend de conditions météorologiques et de vent favorables, un vol peut donc être annulé pour des raisons météorologiques ou de sécurité.",
-        },
-        {
-          q: "À quelle heure a lieu la prise en charge à Agadir ?",
-          a: "La prise en charge à votre hôtel d’Agadir a lieu entre 04:00 et 05:00, selon la saison et l’emplacement de votre hôtel.",
-        },
-        {
-          q: "À quelle heure a lieu la prise en charge à Marrakech ?",
-          a: "À Marrakech, la prise en charge à votre hôtel ou riad a lieu à 04:45.",
-        },
-      ],
-    },
-    seo: {
-      breadcrumbHome: "Accueil",
-      breadcrumbSelf: "Prix",
     },
   },
 
@@ -443,7 +394,6 @@ export const fr: Dictionary = {
     faq: "FAQ",
     bookYourFlight: "Réserver votre vol",
     googleBusinessProfile: "Fiche Google Business Profile",
-    prices: "Prix",
     sunriseDaily: "Vols au lever du soleil chaque jour",
     agadirLaunch: "Agadir : site de décollage de la vallée du Souss, notre base.",
     marrakechLaunch: "Marrakech : site de décollage dans le désert.",

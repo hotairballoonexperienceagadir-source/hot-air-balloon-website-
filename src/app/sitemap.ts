@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { locales, pagePaths, pricesSitemapAlternates, siteUrl } from "@/lib/i18n/config";
+import { siteUrl } from "@/lib/i18n/config";
 
 /**
  * Sitemap.
@@ -92,14 +92,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
       alternates: marrakechAlternates,
     },
-    /* Prices page (2026-12-10): the four languages, each with the full
-     * reciprocal hreflang set of the Prices group. */
-    ...locales.map((locale) => ({
-      url: `${base}${pagePaths.prices[locale]}/`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-      alternates: pricesSitemapAlternates(),
-    })),
   ];
 }

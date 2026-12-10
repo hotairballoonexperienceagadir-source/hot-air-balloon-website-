@@ -2,6 +2,7 @@ import type { SiteContent } from "../types";
 import { waLink, type Offer, type OfferFeature } from "@/lib/site";
 import type { GalleryItem } from "@/lib/gallery";
 import { agadirOffers, marrakechOffers } from "@/lib/site";
+import { priceFaq } from "../price-seo";
 
 /**
  * French site content.
@@ -376,6 +377,8 @@ export const fr: SiteContent = {
         },
       ],
       faqs: [
+        /* Price FAQ at the top (owner decision 2026-12-10), prices from site.ts. */
+        priceFaq("agadir", "fr"),
         {
           q: "À quelle heure a lieu la prise en charge à l’hôtel à Agadir ?",
           a: "La prise en charge à votre hôtel d’Agadir a lieu tôt le matin, entre 04:00 et 05:00, selon la saison et l’emplacement de votre hôtel. Toute l’expérience se termine vers 10h00 avec le retour à votre hôtel.",
@@ -485,7 +488,7 @@ export const fr: SiteContent = {
        * (correction demandée par le propriétaire, 2026-11-22). */
       heroText:
         "Notre deuxième destination, opérée par la même équipe basée à Agadir. Décollez du désert aux portes de la ville rouge et regardez l’Atlas se teinter d’or au lever du soleil.",
-      packagesHeadline: "Choisissez votre vol en montgolfière à Marrakech",
+      packagesHeadline: "Prix montgolfière Marrakech",
       intro:
         "D’un vol partagé au lever du soleil à partir de 999 MAD par personne jusqu’à une montgolfière entièrement privée avec petit-déjeuner servi dans les airs, choisissez la matinée qui vous ressemble. Un vol en montgolfière à Marrakech est l’une des plus belles façons de commencer la journée.",
       launchSite: "Zone de décollage dans le désert, à environ 30 minutes du centre de Marrakech",
@@ -598,6 +601,8 @@ export const fr: SiteContent = {
         },
       ],
       faqs: [
+        /* Price FAQ at the top (owner decision 2026-12-10), prices from site.ts. */
+        priceFaq("marrakech", "fr"),
         {
           q: "D’où décollent les vols en montgolfière à Marrakech ?",
           a: "Les vols à Marrakech décollent de notre zone de décollage dans le désert, à environ 30 minutes du centre de Marrakech.",

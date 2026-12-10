@@ -6,16 +6,17 @@ import { de } from "@/lib/i18n/dictionaries/de";
 import { de as deContent } from "@/lib/i18n/content/de";
 import { jost, poppins } from "@/lib/fonts";
 import { siteUrl } from "@/lib/i18n/config";
+import { priceDescription, priceTitle } from "@/lib/i18n/price-seo";
 import "../globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Ballonfahrt Agadir | Heißluftballon bei Sonnenaufgang im Souss-Tal, Marokko",
+    /* Price intent title + description (owner approved 2026-12-10). */
+    default: priceTitle("agadir", "de"),
     template: "%s | Hot Air Balloon Experience Agadir",
   },
-  description:
-    "Lizenzierte Ballonfahrten mit dem Heißluftballon in Agadir, Marokko. Fliegen Sie bei Sonnenaufgang über das Souss-Tal und den Atlas, genießen Sie ein berberisches Frühstück im Caïdal-Zelt und Ihr Flugzertifikat. Buchung per WhatsApp.",
+  description: priceDescription("agadir", "de"),
   keywords: [
     "ballonfahrt agadir",
     "heißluftballon agadir",
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
     siteName: "Hot Air Balloon Experience Agadir",
     locale: "de_DE",
     alternateLocale: ["en_US", "fr_FR", "es_ES"],
-    title: "Ballonfahrt Agadir | Heißluftballon bei Sonnenaufgang im Souss-Tal",
+    title: priceTitle("agadir", "de"),
     description:
       "Lizenzierte Ballonfahrten bei Sonnenaufgang in Agadir. Fliegen Sie über das Souss-Tal und den Atlas, mit berberischem Frühstück im Caïdal-Zelt inklusive. Direkte Buchung per WhatsApp.",
     images: [{ url: "/images/hero-agadir.webp", width: 1672, height: 941, alt: "Heißluftballons bei Sonnenaufgang über dem Souss-Tal nahe Agadir" }],

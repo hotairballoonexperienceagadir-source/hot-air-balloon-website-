@@ -2,6 +2,7 @@ import type { SiteContent } from "../types";
 import { waLink, type Offer, type OfferFeature } from "@/lib/site";
 import type { GalleryItem } from "@/lib/gallery";
 import { agadirOffers, marrakechOffers } from "@/lib/site";
+import { priceFaq } from "../price-seo";
 
 /**
  * German site content («Marrakesch» spelling per owner decision).
@@ -376,6 +377,8 @@ export const de: SiteContent = {
         },
       ],
       faqs: [
+        /* Price FAQ at the top (owner decision 2026-12-10), prices from site.ts. */
+        priceFaq("agadir", "de"),
         {
           q: "Wann findet die Hotelabholung in Agadir statt?",
           a: "Die Abholung von Ihrem Agadir Hotel findet früh am Morgen statt, zwischen 04:00 und 05:00 Uhr, je nach Saison und Lage Ihres Hotels. Das gesamte Erlebnis endet gegen 10:00 Uhr mit dem Rücktransfer zu Ihrem Hotel.",
@@ -485,7 +488,7 @@ export const de: SiteContent = {
        * sein (Korrektur vom Eigentümer, 2026-11-22). */
       heroText:
         "Unser zweites Reiseziel, betreut vom selben Team aus Agadir. Starten Sie in der Wüste am Rande der roten Stadt und sehen Sie zu, wie sich das Atlasgebirge bei Sonnenaufgang golden färbt.",
-      packagesHeadline: "Wählen Sie Ihre Ballonfahrt in Marrakesch",
+      packagesHeadline: "Ballonfahrt Marrakesch Preise",
       intro:
         "Vom geteilten Ballonflug bei Sonnenaufgang ab 999 MAD pro Person bis zum ganz privaten Ballon mit Frühstück hoch in der Luft: Wählen Sie den Morgen, der zu Ihnen passt. Eine Ballonfahrt in Marrakesch ist eine der schönsten Arten, den Tag zu beginnen.",
       launchSite: "Wüstenstartgebiet, ca. 30 Minuten vom Zentrum von Marrakesch entfernt",
@@ -598,6 +601,8 @@ export const de: SiteContent = {
         },
       ],
       faqs: [
+        /* Price FAQ at the top (owner decision 2026-12-10), prices from site.ts. */
+        priceFaq("marrakech", "de"),
         {
           q: "Von wo starten die Ballonfahrten in Marrakesch?",
           a: "Die Marrakesch-Fahrten starten von unserem Wüstenstartgebiet, ca. 30 Minuten vom Zentrum von Marrakesch entfernt.",

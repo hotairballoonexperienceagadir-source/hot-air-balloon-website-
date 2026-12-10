@@ -49,7 +49,7 @@ export const languageNameInEnglish: Record<Locale, string> = {
   es: "Spanish",
 };
 
-export type PageKey = "home" | "marrakech" | "prices";
+export type PageKey = "home" | "marrakech";
 
 /**
  * The exact URL of every page in every language. ONE single map, used by
@@ -69,13 +69,6 @@ export const pagePaths: Record<PageKey, Record<Locale, string>> = {
     de: "/de/ballonfahrt-marrakesch",
     es: "/es/globo-aerostatico-marrakech",
   },
-  /* Prices page (2026-12-10): both destinations in two separate sections. */
-  prices: {
-    en: "/prices",
-    fr: "/fr/prix",
-    de: "/de/preise",
-    es: "/es/precios",
-  },
 };
 
 /**
@@ -89,44 +82,6 @@ export const siteUrl = "https://www.hotairballoontoursmorocco.com";
 /** Absolute URL helpers for hreflang and the sitemap. */
 export function absolutePageUrl(pageKey: PageKey, locale: Locale): string {
   return `${siteUrl}${pagePaths[pageKey][locale]}`;
-}
-
-/**
- * Prices page metadata alternates (2026-12-10): absolute www URLs with the
- * trailing slash, self canonical, reciprocal hreflang en/fr/de/es plus
- * x-default to the English Prices page. Built from pagePaths only.
- */
-export function pricesAlternates(locale: Locale) {
-  const url = (code: Locale) => `${siteUrl}${pagePaths.prices[code]}/`;
-  return {
-    canonical: url(locale),
-    languages: {
-      en: url("en"),
-      fr: url("fr"),
-      de: url("de"),
-      es: url("es"),
-      "x-default": url("en"),
-    },
-  };
-}
-
-/**
- * Section ids that exist on the Prices page. Header / footer links to any
- * other section ("#gallery", "#reviews"...) point to that section on the
- * same-language Agadir homepage instead ("/#gallery", "/fr/#gallery").
- */
-const pricesPageSections = new Set(["#home", "#flights", "#faq"]);
-
-/** "#gallery" -> "/fr/#gallery" unless the Prices page has that section. */
-export function pricesSectionHref(hash: string, locale: Locale): string {
-  if (!hash.startsWith("#") || pricesPageSections.has(hash)) return hash;
-  const homePath = pagePaths.home[locale];
-  return `${homePath === "/" ? "" : homePath}/${hash}`;
-}
-
-/** Sitemap alternates of the Prices page (same URLs as the metadata). */
-export function pricesSitemapAlternates() {
-  return { languages: pricesAlternates("en").languages };
 }
 
 /**
@@ -144,9 +99,6 @@ export function pageKeyFromPathname(pathname: string): PageKey {
     clean === "/es/globo-aerostatico-marrakech"
   ) {
     return "marrakech";
-  }
-  if (Object.values(pagePaths.prices).includes(clean)) {
-    return "prices";
   }
   return "home";
 }

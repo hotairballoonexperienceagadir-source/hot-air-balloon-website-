@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import { es } from "@/lib/i18n/dictionaries/es";
 import { es as esContent } from "@/lib/i18n/content/es";
 import { MarrakechPage } from "@/components/site/MarrakechPage";
+import { priceDescription, priceTitle } from "@/lib/i18n/price-seo";
 
 /* The Spanish Marrakech page at "/es/globo-aerostatico-marrakech". Phase D
  * metadata: keyword focus « globo aerostático Marrakech » and
  * « paseo en globo Marrakech ». No Palmeraie anywhere in the translated
  * metadata; the English SEO exemption stays untouched. */
 export const metadata: Metadata = {
-  title: "Globo aerostático Marrakech | Vuelos al amanecer en el desierto",
-  description:
-    "Vuelo en globo aerostático en Marrakech con nuestro equipo con licencia de Agadir. Despegue al amanecer en el desierto, vistas al Atlas, desayuno bereber y certificado de vuelo incluidos. Reserva por WhatsApp.",
+  /* Price intent title + description (owner approved 2026-12-10). */
+  title: { absolute: priceTitle("marrakech", "es") },
+  description: priceDescription("marrakech", "es"),
   keywords: [
     "globo aerostático marrakech",
     "paseo en globo marrakech",
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     siteName: "Hot Air Balloon Experience Agadir",
     locale: "es_ES",
     alternateLocale: ["en_US", "fr_FR", "de_DE"],
-    title: "Globo aerostático Marrakech | Vuelo al amanecer en el desierto",
+    title: priceTitle("marrakech", "es"),
     description:
       "Vuelo en globo aerostático en Marrakech, operado por nuestro equipo con licencia de Agadir. Reserva directamente por WhatsApp.",
     images: [

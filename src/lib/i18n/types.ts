@@ -189,36 +189,6 @@ export interface Dictionary {
     };
   };
 
-  /** Prices page (2026-12-10). Server rendered only, never in the client subset. */
-  prices: {
-    hero: {
-      badge: string;
-      title: string;
-      text: string;
-    };
-    agadir: {
-      badge: string;
-      title: string;
-      text: string;
-    };
-    marrakech: {
-      badge: string;
-      title: string;
-      text: string;
-    };
-    faq: {
-      title: string;
-      subtitle: string;
-      /** "Ask us on WhatsApp" prefilled message of the FAQ section. */
-      wa: string;
-      items: { q: string; a: string }[];
-    };
-    seo: {
-      breadcrumbHome: string;
-      breadcrumbSelf: string;
-    };
-  };
-
   booking: {
     modalTitle: string;
     modalDescription: string;
@@ -415,8 +385,6 @@ export interface Dictionary {
     faq: string;
     bookYourFlight: string;
     googleBusinessProfile: string;
-    /** Footer link to the Prices page of the same language. */
-    prices: string;
     sunriseDaily: string;
     agadirLaunch: string;
     marrakechLaunch: string;

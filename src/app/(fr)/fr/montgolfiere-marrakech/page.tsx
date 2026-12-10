@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import { fr } from "@/lib/i18n/dictionaries/fr";
 import { fr as frContent } from "@/lib/i18n/content/fr";
 import { MarrakechPage } from "@/components/site/MarrakechPage";
+import { priceDescription, priceTitle } from "@/lib/i18n/price-seo";
 
 /* The French Marrakech page at "/fr/montgolfiere-marrakech". Phase D
  * metadata: keyword focus « montgolfière marrakech » (vol en montgolfière,
  * prix, lever du soleil). No Palmeraie anywhere in the translated
  * metadata; the English SEO exemption stays untouched. */
 export const metadata: Metadata = {
-  title: "Montgolfière Marrakech | Vol en montgolfière au lever du soleil",
-  description:
-    "Vol en montgolfière à Marrakech par notre équipe licenciée basée à Agadir. Envol au lever du soleil au-dessus du désert, vues sur l’Atlas, petit-déjeuner berbère et certificat de vol inclus. Réservation par WhatsApp.",
+  /* Price intent title + description (owner approved 2026-12-10). */
+  title: { absolute: priceTitle("marrakech", "fr") },
+  description: priceDescription("marrakech", "fr"),
   keywords: [
     "montgolfière marrakech",
     "vol en montgolfière marrakech",
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     siteName: "Hot Air Balloon Experience Agadir",
     locale: "fr_FR",
     alternateLocale: ["en_US", "de_DE", "es_ES"],
-    title: "Montgolfière Marrakech | Vol au lever du soleil au-dessus du désert",
+    title: priceTitle("marrakech", "fr"),
     description:
       "Vol en montgolfière à Marrakech, opéré par notre équipe licenciée basée à Agadir. Réservation directe par WhatsApp.",
     images: [

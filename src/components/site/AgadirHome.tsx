@@ -68,7 +68,9 @@ function StructuredData({
       })),
       {
         "@type": "FAQPage",
-        mainEntity: agadir.faqs.slice(0, 6).map((faq) => ({
+        /* 7 = the price FAQ added at the top (owner decision 2026-12-10)
+         * plus the six original entries, which stay unchanged. */
+        mainEntity: agadir.faqs.slice(0, 7).map((faq) => ({
           "@type": "Question",
           name: faq.q,
           acceptedAnswer: { "@type": "Answer", text: faq.a },

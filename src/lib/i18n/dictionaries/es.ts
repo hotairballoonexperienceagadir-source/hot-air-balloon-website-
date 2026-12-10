@@ -60,7 +60,7 @@ export const es: Dictionary = {
     },
     packages: {
       badge: "Vuelos en globo en Agadir",
-      title: "Nuestros vuelos y precios en Agadir",
+      title: "Precios globo aerostático Agadir",
       text: "Dos formas de vivir el amanecer sobre el valle del Souss: nuestro Classic Flight compartido o la experiencia totalmente privada. Cada vuelo incluye la recogida en tu hotel en Agadir, el té de bienvenida, el vuelo y el desayuno bereber.",
       launchSite: "Zona de despegue en el valle del Souss, a unos 50 minutos a 1 hora del centro de Agadir",
       note: "El amanecer sobre el valle del Souss y las vistas panorámicas de las montañas del Atlas están incluidos en cada vuelo. Los niños a partir de 3 años pueden volar acompañados de un adulto.",
@@ -183,55 +183,6 @@ export const es: Dictionary = {
       breadcrumbHome: "Inicio",
       breadcrumbSelf: "Vuelos a Marrakech",
       productNameTemplate: "{name} en Marrakech",
-    },
-  },
-
-  prices: {
-    hero: {
-      badge: "Precios | Agadir y Marrakech",
-      title: "Precios del globo aerostático en Agadir y Marrakech",
-      text: "Todos los precios son por persona, en dírhams marroquíes (MAD). Elige tu destino a continuación y reserva tu paquete por WhatsApp.",
-    },
-    agadir: {
-      badge: "Agadir | Valle del Souss",
-      title: "Precios de los vuelos en globo en Agadir",
-      text: "Los dos paquetes de Agadir, sobre el valle del Souss.",
-    },
-    marrakech: {
-      badge: "Marrakech",
-      title: "Precios de los vuelos en globo en Marrakech",
-      text: "Los cuatro paquetes de Marrakech, sobre los paisajes desérticos de los alrededores de Marrakech.",
-    },
-    faq: {
-      title: "Bueno saberlo antes de reservar",
-      subtitle: "Respuestas breves a las preguntas que más nos hacen.",
-      wa: "¡Hola! Tengo una pregunta sobre los precios de vuestros vuelos en globo.",
-      items: [
-        {
-          q: "¿A partir de qué edad pueden volar los niños?",
-          a: "Los niños a partir de 3 años pueden volar acompañados de un adulto. Si viajas con un niño menor de 3 años, escríbenos por WhatsApp antes de reservar.",
-        },
-        {
-          q: "¿Hay un límite de peso?",
-          a: "Hasta 140 kg puedes reservar con normalidad. Si pesas más de 140 kg, también eres bienvenido: escríbenos por WhatsApp antes de reservar.",
-        },
-        {
-          q: "¿El mal tiempo puede cancelar un vuelo?",
-          a: "Sí. Volar en globo depende de unas condiciones meteorológicas y de viento adecuadas, por lo que un vuelo puede cancelarse por motivos meteorológicos o de seguridad.",
-        },
-        {
-          q: "¿A qué hora es la recogida en Agadir?",
-          a: "La recogida en tu hotel de Agadir es entre las 04:00 y las 05:00, según la temporada y la ubicación de tu hotel.",
-        },
-        {
-          q: "¿A qué hora es la recogida en Marrakech?",
-          a: "En Marrakech, la recogida en tu hotel o riad es a las 04:45.",
-        },
-      ],
-    },
-    seo: {
-      breadcrumbHome: "Inicio",
-      breadcrumbSelf: "Precios",
     },
   },
 
@@ -445,7 +396,6 @@ export const es: Dictionary = {
     faq: "Preguntas frecuentes",
     bookYourFlight: "Reserva tu vuelo",
     googleBusinessProfile: "Ficha de Google Business",
-    prices: "Precios",
     sunriseDaily: "Vuelos al amanecer cada día",
     agadirLaunch: "Agadir: zona de despegue en el valle del Souss, nuestra base.",
     marrakechLaunch: "Marrakech: zona de despegue en el desierto.",
