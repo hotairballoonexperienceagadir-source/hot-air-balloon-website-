@@ -628,11 +628,8 @@ export const de: SiteContent = {
           a: "Unsere Heimbasis ist Agadir, wo wir jeden Morgen über das Souss-Tal fliegen. Marrakesch ist unser zweites Reiseziel, geflogen vom selben lizenzierten Team.",
           link: { href: "/de", label: "Entdecken Sie unsere Agadir Fahrten" },
         },
-        /* SEO-FAQs Phase E: am ENDE der Liste angehängt. */
-        {
-          q: "Wie viel kostet eine Ballonfahrt in Marrakesch?",
-          a: "Der Classic Low Cost kostet 999 MAD pro Person, der Classic Flight 1.399 MAD pro Person, der Private Flight 5.299 MAD pro Person mit mindestens 2 Gästen und der Royal Flight 6.299 MAD pro Person mit mindestens 2 Gästen.",
-        },
+        /* SEO-FAQs Phase E: am ENDE der Liste angehängt. Die frühere
+         * Preisfrage wurde am 2026-12-10 entfernt (priceFaq oben ersetzt sie). */
         {
           q: "Wie lange dauert die Ballonfahrt in Marrakesch?",
           a: "Der Classic Low Cost fliegt rund 40 Minuten. Der Classic Flight, der Private Flight und der Royal Flight fliegen rund 60 Minuten, schwebend über die Wüstenebenen vor Marrakesch.",

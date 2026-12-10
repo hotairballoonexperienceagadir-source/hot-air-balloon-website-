@@ -628,11 +628,8 @@ export const es: SiteContent = {
           a: "Nuestra base está en Agadir, donde volamos sobre el valle del Souss cada mañana. Marrakech es nuestro segundo destino, operado por el mismo equipo con licencia.",
           link: { href: "/es", label: "Descubre nuestros vuelos a Agadir" },
         },
-        /* FAQ de SEO Fase E: añadidas al FINAL de la lista. */
-        {
-          q: "¿Cuánto cuesta un vuelo en globo en Marrakech?",
-          a: "El Classic Low Cost cuesta 999 MAD por persona, el Classic Flight 1.399 MAD por persona, el Private Flight 5.299 MAD por persona con un mínimo de 2 personas y el Royal Flight 6.299 MAD por persona con un mínimo de 2 personas.",
-        },
+        /* FAQ de SEO Fase E: añadidas al FINAL de la lista. La antigua pregunta
+         * sobre el precio se retiró el 2026-12-10 (la sustituye priceFaq arriba). */
         {
           q: "¿Cuánto dura el vuelo en globo en Marrakech?",
           a: "El Classic Low Cost vuela unos 40 minutos. El Classic Flight, el Private Flight y el Royal Flight vuelan unos 60 minutos, flotando sobre las llanuras desérticas a las afueras de Marrakech.",

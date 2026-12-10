@@ -626,11 +626,9 @@ export const marrakechFaqs: Faq[] = [
   },
   /* Phase E SEO FAQs (owner approved 2026-11-21): APPENDED at the END of the
    * list. Every time and price below is already stated on the Marrakech
-   * page itself (timeline and offers). */
-  {
-    q: "How much does a hot air balloon flight in Marrakech cost?",
-    a: "The Classic Low Cost is 999 MAD per person, the Classic Flight is 1,399 MAD per person, the Private Flight is 5,299 MAD per person with a minimum of 2 guests and the Royal Flight is 6,299 MAD per person with a minimum of 2 guests.",
-  },
+   * page itself (timeline and offers). The former cost question was removed
+   * on 2026-12-10 (owner decision): the price FAQ at the top of the list,
+   * built by priceFaq() in src/lib/i18n/price-seo.ts, replaces it. */
   {
     q: "How long does the balloon flight last in Marrakech?",
     a: "The Classic Low Cost flies for about 40 minutes. The Classic Flight, the Private Flight and the Royal Flight fly for about 60 minutes, floating over the desert plains outside Marrakech.",

@@ -628,11 +628,8 @@ export const fr: SiteContent = {
           a: "Notre base se trouve à Agadir, où nous survolons la vallée du Souss chaque matin. Marrakech est notre seconde destination, opérée par la même équipe de pilotes brevetés.",
           link: { href: "/fr", label: "Découvrir nos vols à Agadir" },
         },
-        /* FAQ SEO Phase E : ajoutées à la FIN de la liste. */
-        {
-          q: "Combien coûte un vol en montgolfière à Marrakech ?",
-          a: "Le Classic Low Cost coûte 999 MAD par personne, le Classic Flight 1 399 MAD par personne, le Private Flight 5 299 MAD par personne avec un minimum de 2 personnes et le Royal Flight 6 299 MAD par personne avec un minimum de 2 personnes.",
-        },
+        /* FAQ SEO Phase E : ajoutées à la FIN de la liste. L’ancienne question
+         * sur le prix a été retirée le 2026-12-10 (remplacée par priceFaq en tête). */
         {
           q: "Combien de temps dure le vol en montgolfière à Marrakech ?",
           a: "Le Classic Low Cost vole pendant environ 40 minutes. Le Classic Flight, le Private Flight et le Royal Flight volent pendant environ 60 minutes, au-dessus des plaines désertiques aux portes de Marrakech.",

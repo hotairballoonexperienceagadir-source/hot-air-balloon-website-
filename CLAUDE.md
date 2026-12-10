@@ -58,8 +58,10 @@ Notes:
 ## 4. Where things live (map)
 
 ```
-src/app/(en)/layout.tsx              EN root layout: original metadata UNTOUCHED
-                                     (+ hreflang alternates added Phase D)
+src/app/(en)/layout.tsx              EN root layout: original metadata (+ hreflang
+                                     alternates added Phase D), except title,
+                                     og:title and description: price intent
+                                     since 2026-12-10 (section 5 rule 12)
 src/app/(en)/page.tsx                Agadir homepage (EN)
 src/app/(en)/marrakech-flights/      Marrakech page (EN) + its metadata/og
 src/app/(fr|de|es)/layout.tsx        Locale root layouts (<html lang>, own
@@ -83,6 +85,9 @@ src/lib/i18n/client-value.ts         builds the SLIM context value (server passe
                                      the full dict/content to server components
                                      as props; only a subset goes to the client)
 src/lib/i18n/format.ts               formatPrice / formatRating / tpl placeholders
+src/lib/i18n/price-seo.ts            price intent titles, meta descriptions and the
+                                     top price FAQ of the 8 pages, every number
+                                     computed from site.ts (section 5 rule 12)
 src/lib/fonts.ts                     Jost + Poppins, imported by all 4 layouts
 src/lib/site.ts                      SINGLE SOURCE OF TRUTH for all content:
                                      site identity + WhatsApp number + waLink()
@@ -168,9 +173,10 @@ public/images/                       all site images
    descriptions, timeline, FAQ answers, footer, gallery captions and
    image alt texts describe the area as Marrakech desert landscapes /
    desert launch area instead. SEO is intentionally left UNCHANGED on the
-   ENGLISH page only: page title, meta description, keywords, Open Graph,
+   ENGLISH page only: keywords, Open Graph description and image alt,
    JSON-LD and slugs keep their original wording even where they contain
-   "Palmeraie". The three marrakechOffers `seoDescription` fields in
+   "Palmeraie" (the page title, og:title and meta description were replaced
+   by the owner approved price intent versions on 2026-12-10, rule 12). The three marrakechOffers `seoDescription` fields in
    site.ts freeze the pre-decision JSON-LD copy (the Marrakech Product
    schema renders `offer.seoDescription ?? offer.description`) and must
    NEVER be edited. Translated pages have NO Palmeraie exemption: their
@@ -185,9 +191,12 @@ public/images/                       all site images
    provider carries only the client subset). Dictionaries are plain data:
    no functions, placeholders resolved with `tpl()`. Prices always come
    from site.ts; format only with `formatPrice()`. New ENGLISH copy is
-   append only (never rewrite or remove approved sentences) and new
-   English FAQs are appended at the END of the FAQ arrays so the homepage
-   JSON-LD FAQPage `faqs.slice(0, 6)` stays byte identical. Each language
+   append only (never rewrite or remove approved sentences) unless the
+   owner approves a change (rule 12 lists the approved price changes).
+   New English FAQs are appended at the END of the FAQ arrays; the only
+   exception is the owner approved price FAQ at the TOP of each list
+   (rule 12). The homepage JSON-LD FAQPage renders `faqs.slice(0, 7)`:
+   the price FAQ plus the six original entries, which stay byte identical. Each language
    keeps Agadir and Marrakech content fully separated and each layout
    imports `../globals.css` (the original restructure bug: pages render
    unstyled without it).
@@ -207,6 +216,47 @@ public/images/                       all site images
    other widths and raw /images/ URLs return 200): if exactly one width
    of one image never loads, restart the dev server and retest before
    changing any code.
+11. **No extra pages without the owner's approval (owner rule
+   2026-12-10).** The site has exactly the 8 pages listed in rule 10
+   (2 pages x 4 languages). Never add a new route or page, in any
+   language, without the owner's explicit approval. History: separate
+   Prices pages (/prices/, /fr/prix/, /de/preise/, /es/precios/) were
+   added by misunderstanding and removed on 2026-12-10. Their URLs answer
+   permanent 301 redirects to the Marrakech page of the same language
+   (`redirects()` in next.config.ts). `statusCode: 301` is used on
+   purpose: `permanent: true` answers 308. vinext honours it on the
+   Cloudflare Worker (verified live). Keep these redirects.
+12. **Price intent SEO on the 8 pages (owner approved 2026-12-10).**
+   - Titles (and og:title; twitter:title inherits og:title), meta
+     descriptions and one price FAQ at the TOP of each page's FAQ come
+     from `src/lib/i18n/price-seo.ts` (`priceTitle`, `priceDescription`,
+     `priceFaq`). It computes every number from site.ts `agadirOffers` /
+     `marrakechOffers` with `formatPrice()`: lowest price in the title,
+     price range in the description, every package with its price and
+     minimum in the FAQ answer. Never hardcode these numbers: a price
+     change in site.ts updates them automatically. Each destination only
+     uses its own offers (Agadir texts never mention Marrakech prices and
+     vice versa).
+   - Titles carry no brand suffix (it would exceed ~65 characters): the
+     Marrakech pages set `title.absolute`, the Agadir homes use the
+     layout `title.default`.
+     Agadir: "Hot Air Balloon Agadir | Sunrise Flights from 2,199 MAD",
+     "Montgolfière Agadir | Prix dès 2 199 MAD, Vallée du Souss",
+     "Ballonfahrt Agadir | Preise ab 2.199 MAD im Souss-Tal",
+     "Globo Aerostático Agadir | Precios desde 2.199 MAD".
+     Marrakech: "Hot Air Balloon Marrakech Morocco | Prices from 999 MAD",
+     "Montgolfière Marrakech Maroc | Prix dès 999 MAD",
+     "Heißluftballon Marrakesch Marokko | Preise ab 999 MAD",
+     "Globo Aerostático Marrakech Marruecos | Precios desde 999 MAD".
+   - Package section H2s carry the price word: `home.packages.title` in
+     the 4 dictionaries (Agadir, e.g. "Hot Air Balloon Agadir Prices and
+     Packages") and `packagesHeadline` in the 4 content files (Marrakech,
+     e.g. "Hot Air Balloon Marrakech Prices and Packages").
+   - The price FAQ is prepended in content/{en,fr,de,es}.ts (EN:
+     `[priceFaq(...), ...faqs]`, site.ts FAQ arrays untouched). The older
+     Marrakech cost question near the end of the lists was removed in all
+     4 languages as a duplicate. The Marrakech page has no FAQPage
+     JSON-LD; the Agadir homes include the price FAQ (rule 9).
 
 ## 6. API routes
 
@@ -333,10 +383,12 @@ instantly, no controls rendered. Do not make it rotate on screen.
   decision 2026-11-28); phone stays in footer as tel: link.
 - SEO: per page metadata + og images in all four languages, hreflang
   alternates (en/fr/de/es + x-default to the English URL) and self
-  canonicals, per-locale JSON-LD (LocalBusiness, offers, FAQ slice(0,6)
+  canonicals, per-locale JSON-LD (LocalBusiness, offers, FAQ slice(0,7)
   on Agadir homes, breadcrumbs on Marrakech), sitemap.ts with the 6
   locale entries carrying alternates, robots.ts, /api/og generator,
-  /en redirect. Never redirect on Accept-Language.
+  /en redirect, 301 redirects of the removed Prices URLs (section 5
+  rule 11), price intent titles, descriptions, H2s and top FAQ (rule 12).
+  Never redirect on Accept-Language.
 - Language switcher in the header (desktop dropdown + mobile menu list):
   real crawlable `<a href>` links, same-page mapping, localStorage
   memory only.
