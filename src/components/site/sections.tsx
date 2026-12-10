@@ -98,7 +98,7 @@ export function Stats({ dict, agadir }: { dict: Dictionary; agadir: AgadirConten
 /* Agadir packages. The two real services of our main destination.     */
 /* ------------------------------------------------------------------ */
 
-function AgadirOfferCard({
+export function AgadirOfferCard({
   offer,
   dict,
   locale,

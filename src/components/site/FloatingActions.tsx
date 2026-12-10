@@ -16,14 +16,26 @@ import { WhatsAppIcon } from "./icons";
  * Both booking actions open THE shared booking modal, prefilled with the
  * destination of the current page.
  */
-export function FloatingActions({ city = "agadir" }: { city?: "agadir" | "marrakech" }) {
+export function FloatingActions({
+  city = "agadir",
+  page,
+}: {
+  city?: "agadir" | "marrakech";
+  /** Prices page: the left sticky bar link goes to the Agadir home of the
+   * same language with the existing "Agadir Flights" label. */
+  page?: "prices";
+}) {
   const { dict, locale } = useI18n();
   const destination = city === "marrakech" ? "Marrakech" : "Agadir";
-  const otherCity = city === "marrakech" ? "agadir" : "marrakech";
+  const isPrices = page === "prices";
+  const fromPage = isPrices ? "prices" : city;
+  const otherCity = isPrices ? "agadir" : city === "marrakech" ? "agadir" : "marrakech";
   /* pagePaths keys are "home" (Agadir) and "marrakech". */
-  const destinationLink = pagePaths[city === "marrakech" ? "home" : "marrakech"][locale];
+  const destinationLink = isPrices
+    ? pagePaths.home[locale]
+    : pagePaths[city === "marrakech" ? "home" : "marrakech"][locale];
   const destinationLabel =
-    city === "marrakech" ? dict.header.nav.agadirFlights : dict.header.nav.marrakechFlights;
+    isPrices || city === "marrakech" ? dict.header.nav.agadirFlights : dict.header.nav.marrakechFlights;
 
   return (
     <>
@@ -51,7 +63,7 @@ export function FloatingActions({ city = "agadir" }: { city?: "agadir" | "marrak
             href={destinationLink}
             onClick={() =>
               trackEvent("select_destination", {
-                from: city,
+                from: fromPage,
                 to: otherCity,
                 language: locale,
               })

@@ -32,7 +32,7 @@ const mkFeatureIcons: Record<string, LucideIcon> = {
 /* Marrakech packages, separate from Agadir                            */
 /* ------------------------------------------------------------------ */
 
-function MarrakechOfferCard({
+export function MarrakechOfferCard({
   offer,
   dict,
   locale,

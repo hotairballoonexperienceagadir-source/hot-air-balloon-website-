@@ -188,6 +188,55 @@ export const en: Dictionary = {
     },
   },
 
+  prices: {
+    hero: {
+      badge: "Prices | Agadir and Marrakech",
+      title: "Hot Air Balloon Prices in Agadir and Marrakech",
+      text: "All prices are per person in Moroccan dirhams (MAD). Choose your destination below and book your package on WhatsApp.",
+    },
+    agadir: {
+      badge: "Agadir | Souss Valley",
+      title: "Agadir Hot Air Balloon Prices",
+      text: "The two Agadir packages, flown over the Souss Valley.",
+    },
+    marrakech: {
+      badge: "Marrakech",
+      title: "Marrakech Hot Air Balloon Prices",
+      text: "The four Marrakech packages, flown over the desert landscapes outside Marrakech.",
+    },
+    faq: {
+      title: "Good to Know Before You Book",
+      subtitle: "Short answers to the questions we hear most often.",
+      wa: "Hello! I have a question about your hot air balloon prices.",
+      items: [
+        {
+          q: "From what age can children fly?",
+          a: "Children from 3 years old can fly accompanied by an adult. If you are travelling with a child under 3, message us on WhatsApp before booking.",
+        },
+        {
+          q: "Is there a weight limit?",
+          a: "Guests up to 140 kg book normally. Guests over 140 kg are welcome too: just send us a message on WhatsApp before booking.",
+        },
+        {
+          q: "Can the weather cancel a flight?",
+          a: "Yes. Ballooning depends on suitable weather and wind conditions, so a flight can be cancelled for weather or safety reasons.",
+        },
+        {
+          q: "What time is the hotel pickup in Agadir?",
+          a: "Pickup from your Agadir hotel is between 4:00 AM and 5:00 AM, depending on the season and your hotel location.",
+        },
+        {
+          q: "What time is the hotel pickup in Marrakech?",
+          a: "In Marrakech, pickup from your hotel or riad is at 04:45.",
+        },
+      ],
+    },
+    seo: {
+      breadcrumbHome: "Home",
+      breadcrumbSelf: "Prices",
+    },
+  },
+
   booking: {
     modalTitle: "Book Your Balloon Flight",
     modalDescription:
@@ -398,6 +447,7 @@ export const en: Dictionary = {
     faq: "FAQ",
     bookYourFlight: "Book Your Flight",
     googleBusinessProfile: "Google Business Profile",
+    prices: "Prices",
     sunriseDaily: "Sunrise flights daily",
     agadirLaunch: "Agadir: Souss Valley launch site, our home base.",
     marrakechLaunch: "Marrakech: desert launch site.",

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { site, waLink } from "@/lib/site";
-import { pagePaths } from "@/lib/i18n/config";
+import { pagePaths, pricesSectionHref } from "@/lib/i18n/config";
 import { formatPrice, tpl } from "@/lib/i18n/format";
 import type { Dictionary, SiteContent } from "@/lib/i18n/types";
 import { WhatsAppIcon } from "./icons";
@@ -11,7 +11,10 @@ import { ContactModalLazy } from "./ContactModalLazy";
 import { SocialLinks } from "./SocialLinks";
 import { CookieSettingsButton } from "./Analytics";
 
-type FooterVariant = "home" | "marrakech";
+/* "prices": same look and content as "home" (Agadir social links kept), but
+ * links to sections that do not exist on the Prices page go to the
+ * same-language Agadir homepage. */
+type FooterVariant = "home" | "marrakech" | "prices";
 
 /**
  * The shared footer. Server component: dict and content arrive as props
@@ -32,8 +35,12 @@ export function Footer({
   const agadir = content.destinations.agadir;
   const marrakech = content.destinations.marrakech;
 
+  const homeLike = variant !== "marrakech";
+  const sectionHref = (href: string) =>
+    variant === "prices" ? pricesSectionHref(href, locale) : href;
+
   const quickLinks =
-    variant === "home"
+    homeLike
       ? [
           { href: "#home", label: dict.footer.quickLinks.home },
           { href: "#flights", label: dict.footer.quickLinks.agadirFlights },
@@ -41,7 +48,7 @@ export function Footer({
           { href: "#gallery", label: dict.footer.quickLinks.gallery },
           { href: "#reviews", label: dict.footer.quickLinks.guestReviews },
           { href: "#faq", label: dict.footer.quickLinks.faq },
-        ]
+        ].map((link) => ({ ...link, href: sectionHref(link.href) }))
       : [
           { href: pagePaths.home[locale], label: dict.footer.quickLinks.home },
           { href: "#flights", label: dict.footer.quickLinks.marrakechFlights },
@@ -53,7 +60,7 @@ export function Footer({
 
   const lists = {
     main:
-      variant === "home"
+      homeLike
         ? {
             title: dict.footer.offersHomeTitle,
             offers: agadir.offers,
@@ -65,7 +72,7 @@ export function Footer({
             path: "#flights",
           },
     secondary:
-      variant === "home"
+      homeLike
         ? {
             title: dict.footer.offersMarrakechSecondaryTitle,
             offers: marrakech.offers,
@@ -135,7 +142,7 @@ export function Footer({
             </ul>
 
           {/* Agadir official social media: homepage variant only, never on Marrakech. */}
-          {variant === "home" && (
+          {homeLike && (
             <div className="mt-7 border-t border-white/10 pt-6">
               <h3 className="font-display text-base font-bold text-white">{dict.footer.followTitle}</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-cream-100/65">{dict.footer.followText}</p>
@@ -203,9 +210,11 @@ export function Footer({
             <h3 className="font-display text-lg font-bold text-white">{dict.footer.supportTitle}</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
-                { href: "#reviews", label: dict.footer.guestReviews },
-                { href: "#faq", label: dict.footer.faq },
-                { href: "#book", label: dict.footer.bookYourFlight },
+                { href: sectionHref("#reviews"), label: dict.footer.guestReviews },
+                { href: sectionHref("#faq"), label: dict.footer.faq },
+                { href: sectionHref("#book"), label: dict.footer.bookYourFlight },
+                /* Prices page of the same language (2026-12-10). */
+                { href: `${pagePaths.prices[locale]}/`, label: dict.footer.prices },
                 { href: site.googleReviewsUrl, label: dict.footer.googleBusinessProfile, external: true },
               ].map((link) => (
                 <li key={link.label}>

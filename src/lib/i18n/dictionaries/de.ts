@@ -187,6 +187,55 @@ export const de: Dictionary = {
     },
   },
 
+  prices: {
+    hero: {
+      badge: "Preise | Agadir und Marrakesch",
+      title: "Ballonfahrt Preise in Agadir und Marrakesch",
+      text: "Alle Preise gelten pro Person in Marokkanischen Dirham (MAD). Wählen Sie unten Ihr Reiseziel und buchen Sie Ihr Paket auf WhatsApp.",
+    },
+    agadir: {
+      badge: "Agadir | Souss-Tal",
+      title: "Preise für Ballonfahrten in Agadir",
+      text: "Die zwei Agadir-Pakete, über dem Souss-Tal.",
+    },
+    marrakech: {
+      badge: "Marrakesch",
+      title: "Preise für Ballonfahrten in Marrakesch",
+      text: "Die vier Marrakesch-Pakete, über den Wüstenlandschaften rund um Marrakesch.",
+    },
+    faq: {
+      title: "Gut zu wissen vor der Buchung",
+      subtitle: "Kurze Antworten auf die Fragen, die uns am häufigsten gestellt werden.",
+      wa: "Hallo! Ich habe eine Frage zu den Preisen Ihrer Ballonfahrten.",
+      items: [
+        {
+          q: "Ab welchem Alter dürfen Kinder mitfliegen?",
+          a: "Kinder ab 3 Jahren dürfen in Begleitung eines Erwachsenen mitfliegen. Wenn Sie mit einem Kind unter 3 Jahren reisen, schreiben Sie uns vor der Buchung auf WhatsApp.",
+        },
+        {
+          q: "Gibt es eine Gewichtsgrenze?",
+          a: "Bis 140 kg buchen Sie ganz normal. Gäste über 140 kg sind ebenfalls herzlich willkommen: Schreiben Sie uns einfach vor der Buchung auf WhatsApp.",
+        },
+        {
+          q: "Kann eine Fahrt wegen des Wetters abgesagt werden?",
+          a: "Ja. Ballonfahren hängt von geeignetem Wetter und Wind ab, daher kann eine Fahrt aus Wetter- oder Sicherheitsgründen abgesagt werden.",
+        },
+        {
+          q: "Wann ist die Hotelabholung in Agadir?",
+          a: "Die Abholung von Ihrem Hotel in Agadir findet zwischen 04:00 und 05:00 Uhr statt, je nach Saison und Lage Ihres Hotels.",
+        },
+        {
+          q: "Wann ist die Hotelabholung in Marrakesch?",
+          a: "In Marrakesch werden Sie um 04:45 Uhr an Ihrem Hotel oder Riad abgeholt.",
+        },
+      ],
+    },
+    seo: {
+      breadcrumbHome: "Startseite",
+      breadcrumbSelf: "Preise",
+    },
+  },
+
   booking: {
     modalTitle: "Ihre Ballonfahrt buchen",
     modalDescription:
@@ -397,6 +446,7 @@ export const de: Dictionary = {
     faq: "FAQ",
     bookYourFlight: "Ihre Ballonfahrt buchen",
     googleBusinessProfile: "Google Business Profil",
+    prices: "Preise",
     sunriseDaily: "Tägliche Ballonfahrten bei Sonnenaufgang",
     agadirLaunch: "Agadir: Startplatz im Souss-Tal, unsere Heimbasis.",
     marrakechLaunch: "Marrakesch: Startplatz in der Wüste.",

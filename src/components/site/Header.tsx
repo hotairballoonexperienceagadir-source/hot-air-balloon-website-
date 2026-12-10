@@ -12,7 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { pagePaths } from "@/lib/i18n/config";
+import { pagePaths, pricesSectionHref } from "@/lib/i18n/config";
 import { useI18n } from "@/lib/i18n/context";
 import { formatRating, tpl } from "@/lib/i18n/format";
 import { site } from "@/lib/site";
@@ -21,7 +21,9 @@ import { BookingModalLazy } from "./BookingModalLazy";
 import { LanguageSwitcher, LanguageSwitcherMobileList } from "./LanguageSwitcher";
 import { WhatsAppIcon } from "./icons";
 
-type HeaderVariant = "home" | "marrakech";
+/* "prices": same look and links as "home", but links to sections that do
+ * not exist on the Prices page go to the same-language Agadir homepage. */
+type HeaderVariant = "home" | "marrakech" | "prices";
 
 /**
  * The shared header. All labels come from the i18n dictionary of the
@@ -67,9 +69,12 @@ export function Header({ variant = "home" }: { variant?: HeaderVariant }) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  const isPrices = variant === "prices";
+  const homeLike = variant !== "marrakech";
+  const sectionHref = (href: string) => (isPrices ? pricesSectionHref(href, locale) : href);
   const nav = {
     main:
-      variant === "home"
+      homeLike
         ? [
             { href: "#home", label: dict.header.nav.home },
             { href: "#flights", label: dict.header.nav.agadirFlights },
@@ -77,7 +82,7 @@ export function Header({ variant = "home" }: { variant?: HeaderVariant }) {
             { href: "#gallery", label: dict.header.nav.gallery },
             { href: "#reviews", label: dict.header.nav.reviews },
             { href: "#faq", label: dict.header.nav.faq },
-          ]
+          ].map((link) => ({ ...link, href: sectionHref(link.href) }))
         : [
             { href: homePath, label: dict.header.nav.home },
             { href: "#flights", label: dict.header.nav.marrakechFlights },
@@ -86,11 +91,11 @@ export function Header({ variant = "home" }: { variant?: HeaderVariant }) {
             { href: "#faq", label: dict.header.nav.faq },
           ],
     secondary:
-      variant === "home"
+      homeLike
         ? { href: pagePaths.marrakech[locale], label: dict.header.nav.marrakechFlights }
         : { href: homePath, label: dict.header.nav.agadirFlights },
-    strip: variant === "home" ? dict.header.stripHome : dict.header.stripMarrakech,
-    bookingDestination: (variant === "home" ? "Agadir" : "Marrakech") as "Agadir" | "Marrakech",
+    strip: homeLike ? dict.header.stripHome : dict.header.stripMarrakech,
+    bookingDestination: (homeLike ? "Agadir" : "Marrakech") as "Agadir" | "Marrakech",
   };
 
   return (
