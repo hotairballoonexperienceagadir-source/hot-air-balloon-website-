@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -59,8 +59,8 @@ interface ReviewsState {
  * button reveals the rest. With 4 or fewer reviews the button never renders. */
 const INITIAL_VISIBLE_CARDS = 4;
 
-/* Localized relative review dates, same math as
- * src/lib/verified-reviews.ts. Non ISO strings (for example the relative
+/* Localized relative review dates, counted in calendar days up to the
+ * visitor's own current date (local time zone). Non ISO strings (for example the relative
  * labels returned live by Google) pass through unchanged. */
 function formatRelativeReviewDate(
   isoDate: string,
@@ -85,7 +85,7 @@ function formatRelativeReviewDate(
   const day = Number(match[3]);
   const reviewTime = Date.UTC(year, month - 1, day);
   const now = new Date();
-  const todayTime = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const todayTime = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   const days = Math.floor((todayTime - reviewTime) / 86_400_000);
   if (days <= 0) return dates.today;
   if (days === 1) return dates.yesterday;
@@ -96,6 +96,25 @@ function formatRelativeReviewDate(
   if (days < 365) return months === 1 ? dates.oneMonth : tpl(dates.monthsAgo, { n: months });
   const years = Math.floor(days / 365);
   return years === 1 ? dates.oneYear : tpl(dates.yearsAgo, { n: years });
+}
+
+const subscribeNever = () => () => {};
+
+/* Relative review date. The pages are prerendered, so the HTML carries the
+ * label of the build day, and hydration never patches differing text. The
+ * key change right after hydration mounts a fresh span with the label
+ * computed in the visitor's browser. */
+function ReviewDate({ label }: { label: string }) {
+  const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
+  return (
+    <span
+      key={hydrated ? "visitor" : "build"}
+      suppressHydrationWarning
+      className="block text-xs text-muted-foreground"
+    >
+      {label}
+    </span>
+  );
 }
 
 /* Builds the display state from the verified word for word reviews.
@@ -297,7 +316,7 @@ export function Reviews({ city = "agadir" }: { city?: CityKey }) {
                     </span>
                     <span>
                       <span className="block text-sm font-bold text-foreground">{featured.name}</span>
-                      <span suppressHydrationWarning className="block text-xs text-muted-foreground">{featured.date}</span>
+                      <ReviewDate label={featured.date} />
                     </span>
                     {viewHint}
                   </figcaption>
@@ -394,7 +413,7 @@ export function Reviews({ city = "agadir" }: { city?: CityKey }) {
                         </span>
                         <span>
                           <span className="block text-sm font-bold text-foreground">{review.name}</span>
-                          <span suppressHydrationWarning className="block text-xs text-muted-foreground">{review.date}</span>
+                          <ReviewDate label={review.date} />
                         </span>
                         {viewHint}
                       </figcaption>

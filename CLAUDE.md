@@ -428,11 +428,6 @@ Owner decision 2026-12-26: leave these as they are until the owner asks.
   reviews API for Marrakech and do not add a Marrakech Place ID. Warning:
   the API reads one `GOOGLE_PLACE_ID` for both cities, so configuring it
   for Agadir would also show Agadir reviews on the Marrakech pages.
-- **Review dates freeze at build time.** The relative dates ("today",
-  "1 month ago") are computed from the ISO dates in verified-reviews.ts,
-  but the pages are prerendered and the date spans use
-  `suppressHydrationWarning`, so visitors see the label of the last build
-  until the next deploy.
 - **Typecheck errors.** `tsc --noEmit` fails in examples/websocket,
   BookingModalLazy.tsx, ContactModal.tsx, ContactModalLazy.tsx,
   src/lib/db.ts, src/lib/weather.ts,
