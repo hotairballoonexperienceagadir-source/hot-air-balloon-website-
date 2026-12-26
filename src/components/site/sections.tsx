@@ -26,6 +26,7 @@ import {
   site,
   waLink,
   type Offer,
+  type CityKey,
 } from "@/lib/site";
 import { pagePaths, type Locale } from "@/lib/i18n/config";
 import { formatPrice, formatRating, tpl } from "@/lib/i18n/format";
@@ -431,13 +432,15 @@ type GalleryProps = {
   description: string;
   /** Destination gallery collection (Agadir or Marrakech, never mixed). */
   items: GalleryItem[];
+  /** Destination whose Google Business Profile the tiles open. */
+  city?: CityKey;
 };
 
 /* Destination gallery driven entirely by its own gallery collection file
  * (localized alt text and captions come with the collection). Every item
- * opens the Google Business Profile in a new tab, so there is no lightbox
+ * opens the destination's Google Business Profile in a new tab, so there is no lightbox
  * and no inline video player. */
-export function Gallery({ eyebrow, title, description, items }: GalleryProps) {
+export function Gallery({ eyebrow, title, description, items, city }: GalleryProps) {
   return (
     <section id="gallery" className="bg-cream-100 py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
@@ -453,7 +456,7 @@ export function Gallery({ eyebrow, title, description, items }: GalleryProps) {
           </p>
         </div>
 
-        <GalleryGrid items={items} />
+        <GalleryGrid items={items} city={city} />
       </div>
     </section>
   );

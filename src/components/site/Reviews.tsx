@@ -16,9 +16,8 @@ import { GoogleIcon, Stars } from "./icons";
 /**
  * Guest reviews section.
  *
- * The owner confirmed that Agadir and Marrakech share ONE Google Business
- * Profile, so both pages talk about that same profile and use the exact
- * same official Google links (defined once in src/lib/site.ts).
+ * Each destination links to its OWN Google Business Profile (owner decision
+ * 2026-12-26) through cityGoogleConfig in src/lib/site.ts.
  *
  * Data priority, per destination:
  * - 1. LIVE: every displayed review, the rating and the review count come
@@ -187,7 +186,7 @@ export function Reviews({ city = "agadir" }: { city?: CityKey }) {
     return () => controller.abort(new DOMException("Component unmounted", "AbortError"));
   }, [city]);
 
-  /* The single Google Business Profile shared by both destinations. */
+  /* Google Business Profile links of this page's destination. */
   const google = cityGoogleConfig[city];
   const reviewHighlights = content.reviewHighlights;
   const sectionTitle = city === "agadir" ? t.titleAgadir : t.titleMarrakech;

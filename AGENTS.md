@@ -139,9 +139,18 @@ public/images/                       all site images
    mix: separate galleries, separate offers, separate slideshows (the
    derivation rule in `experience-slides.ts` is PERMANENT). The social links
    (Facebook, TikTok, Instagram) belong to Agadir only and must never appear
-   on the Marrakech page. One Google Business Profile serves BOTH pages
-   (owner confirmed), so both cities share `googleReviewsUrl` and the same
-   reviews API profile.
+   on the Marrakech page. Each destination has its OWN Google Business
+   Profile (owner decision 2026-12-26): Marrakech pages link to the
+   Marrakech profile, Agadir pages to the Agadir profile, never crossed.
+   The URLs are constants in site.ts, and shared components pick them by
+   destination through `cityGoogleConfig`:
+   - Agadir: `GOOGLE_PROFILE_URL` https://share.google/XwquPB554mW6IBGgo
+     and `GOOGLE_REVIEW_URL` https://g.page/r/CTpAykunXGoYEAE/review
+   - Marrakech: `MARRAKECH_GOOGLE_PROFILE_URL`
+     https://maps.google.com/?cid=4400782756986306107 and
+     `MARRAKECH_GOOGLE_REVIEW_URL` https://g.page/r/CTs-1eOZuBI9ECE/review
+   This covers LINKS only: the reviews API still reads one
+   `GOOGLE_PLACE_ID` for both cities, and the rating texts are shared.
 2. **French copy style.** User visible text NEVER contains an en dash (U+2013)
    or em dash (U+2014). Use "|" separators instead (e.g. "Agadir | Souss
    Valley | Morocco"). Apostrophes in copy are U+2019 (right single quote),
@@ -404,3 +413,24 @@ instantly, no controls rendered. Do not make it rotate on screen.
    language, with the Language line), language switcher keeps the visitor
    on the same page, sticky footer correct.
 4. No changes outside the scope the user asked for.
+
+## 13. Open items (known, not fixed on purpose)
+
+Owner decision 2026-12-26: leave these as they are until the owner asks.
+
+- **Marrakech ratings stay as they are.** The "5.0" texts, stars and
+  reviews section copy on the Marrakech pages are kept, although the new
+  Marrakech Google profile may have no reviews yet. Do not enable the
+  reviews API for Marrakech and do not add a Marrakech Place ID. Warning:
+  the API reads one `GOOGLE_PLACE_ID` for both cities, so configuring it
+  for Agadir would also show Agadir reviews on the Marrakech pages.
+- **"5,0" on the English Agadir page.** The reviews section shows "5,0"
+  instead of "5.0": Reviews.tsx reads `content.locale`, which is not part
+  of the client content (`ClientContent`), so `formatRating` gets no locale.
+- **Typecheck errors.** `tsc --noEmit` fails in examples/websocket,
+  BookingModalLazy.tsx, ContactModal.tsx, ContactModalLazy.tsx,
+  Reviews.tsx (the "5,0" bug above), src/lib/db.ts, src/lib/weather.ts,
+  src/lib/i18n/content/{en,fr,de,es}.ts and vite.config.ts. The builds
+  skip type validation, so they still pass.
+- **Outdated comments in src/app/api/google-reviews/route.ts.** They still
+  say both cities share one Google Business Profile.

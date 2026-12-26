@@ -98,11 +98,10 @@ export function MarrakechPage({ dict, content }: { dict: Dictionary; content: Si
           title={dict.marrakech.gallery.title}
           description={dict.marrakech.gallery.description}
           items={content.gallery.marrakech}
+          city="marrakech"
         />
-        {/* Guest reviews: ONE single Google Business Profile serves BOTH
-         * destinations, so this renders the same official profile data and
-         * the same Google links as the homepage. Owner replies are never
-         * displayed. */}
+        {/* Guest reviews: every Google link opens the Marrakech Google
+         * Business Profile. Owner replies are never displayed. */}
         <Reviews city="marrakech" />
         {/* Live 7 day flight outlook: Marrakech data only, independent from Agadir. */}
         <FlightProbability city="marrakech" />

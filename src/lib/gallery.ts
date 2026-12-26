@@ -30,19 +30,13 @@
 /*    `width` and `height` are optional (natural pixel size of the     */
 /*    image or poster) and fall back to a safe default.                */
 /*                                                                     */
-/* Every gallery item links to the Google Business Profile below.      */
+/* Every gallery item links to the Agadir Google Business Profile      */
+/* (cityGoogleConfig in src/lib/site.ts, applied by gallery-grid.tsx). */
 /* There is no automatic sync and no live feed: only the manually      */
 /* curated entries in this file are displayed.                         */
 /*                                                                     */
 /* Gallery media format: Instagram portrait, 1080 x 1350 px (4:5).     */
 /* ------------------------------------------------------------------ */
-
-import { GOOGLE_PROFILE_URL } from "@/lib/site";
-
-/** Google Business Profile: opened in a new tab when any gallery item is clicked.
- * Re-export of the ONE shared constant from src/lib/site.ts, so the gallery
- * can never drift from the links used everywhere else on the site. */
-export const GOOGLE_BUSINESS_PROFILE_URL = GOOGLE_PROFILE_URL;
 
 export type GalleryMediaType = "image" | "video";
 

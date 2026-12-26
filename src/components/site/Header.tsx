@@ -15,7 +15,7 @@ import {
 import { pagePaths } from "@/lib/i18n/config";
 import { useI18n } from "@/lib/i18n/context";
 import { formatRating, tpl } from "@/lib/i18n/format";
-import { site } from "@/lib/site";
+import { cityGoogleConfig, site } from "@/lib/site";
 import { BookingButton } from "./BookingButton";
 import { BookingModalLazy } from "./BookingModalLazy";
 import { LanguageSwitcher, LanguageSwitcherMobileList } from "./LanguageSwitcher";
@@ -105,7 +105,7 @@ export function Header({ variant = "home" }: { variant?: HeaderVariant }) {
               {site.phoneDisplay}
             </a>
             <a
-              href={site.googleReviewsUrl}
+              href={cityGoogleConfig[variant === "home" ? "agadir" : "marrakech"].profileUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 transition hover:text-brand-300"

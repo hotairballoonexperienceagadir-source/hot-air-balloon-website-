@@ -17,8 +17,8 @@
 /* 3. Reorder items: move entries up or down in the list.               */
 /* 4. Captions and alt text are optional but strongly recommended.      */
 /*                                                                     */
-/* Every item still links to the single shared Google Business Profile  */
-/* (GOOGLE_BUSINESS_PROFILE_URL from src/lib/gallery.ts).               */
+/* Every item links to the Marrakech Google Business Profile            */
+/* (cityGoogleConfig in src/lib/site.ts, applied by gallery-grid.tsx).  */
 /* ------------------------------------------------------------------ */
 
 import type { GalleryItem } from "./gallery";

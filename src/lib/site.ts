@@ -15,23 +15,25 @@
 /* ------------------------------------------------------------------ */
 /* Official Google Business Profile links. ONE shared source of truth  */
 /* for the whole website: the reviews section, header, footer, gallery */
-/* and structured data all read these two constants. Never duplicate   */
+/* and structured data all read these constants. Never duplicate       */
 /* these URL strings anywhere else.                                    */
 /*                                                                     */
 /* GOOGLE_PROFILE_URL = official "View our Google Business Profile"    */
-/*   link (Google share link of the single shared profile).            */
+/*   link (Google share link of the Agadir profile).                   */
 /* GOOGLE_REVIEW_URL = official Google review submission link. Opens   */
 /*   Google's own review-writing interface in a new tab, where the     */
 /*   customer selects a star rating and publishes directly on Google.  */
 /*   There is no on-site review form and reviews are never submitted   */
 /*   programmatically on behalf of customers.                          */
 /*                                                                     */
-/* ONE SINGLE Google Business Profile serves BOTH destinations: the    */
-/* owner confirmed that Agadir and Marrakech do NOT have separate      */
-/* profiles, so both pages use these exact same official links.        */
+/* Each destination has its OWN profile (owner decision 2026-12-26):   */
+/* the unprefixed constants are Agadir, the MARRAKECH_ ones Marrakech. */
+/* Components pick the right pair through cityGoogleConfig below.      */
 /* ------------------------------------------------------------------ */
 export const GOOGLE_PROFILE_URL = "https://share.google/XwquPB554mW6IBGgo";
 export const GOOGLE_REVIEW_URL = "https://g.page/r/CTpAykunXGoYEAE/review";
+export const MARRAKECH_GOOGLE_PROFILE_URL = "https://maps.google.com/?cid=4400782756986306107";
+export const MARRAKECH_GOOGLE_REVIEW_URL = "https://g.page/r/CTs-1eOZuBI9ECE/review";
 
 export const site = {
   brand: "Hot Air Balloon Experience Agadir",
@@ -43,10 +45,9 @@ export const site = {
    * modal and /api/contact delivers the message to this inbox. */
   contactEmail: "hotairballoonexperienceagadir@gmail.com",
   googleRating: 5.0,
-  /* Official Google Business Profile link, always the shared constant. ONE
-   * single profile serves BOTH the Agadir and Marrakech pages (owner
-   * confirmed), so every Google Business Profile reference on the website
-   * points to this same URL. */
+  /* AGADIR Google Business Profile link, always the shared constant. Shared
+   * components must use cityGoogleConfig instead, so the Marrakech pages
+   * link to the Marrakech profile. */
   googleReviewsUrl: GOOGLE_PROFILE_URL,
   address: "Agadir 80000, Morocco",
   plusCode: "CC4W+7Q Agadir, Morocco",
@@ -486,10 +487,9 @@ export const reviewHighlights = [
 /* ------------------------------------------------------------------ */
 /* Google Business Profile configuration.                              */
 /*                                                                     */
-/* ONE SINGLE Google Business Profile serves BOTH destinations: the    */
-/* owner confirmed that Agadir and Marrakech do NOT have separate      */
-/* Google Business Profiles. Both pages therefore use the exact same   */
-/* official links:                                                     */
+/* Each destination links to its OWN Google Business Profile (owner    */
+/* decision 2026-12-26). Agadir pages use the Agadir links, Marrakech  */
+/* pages the Marrakech links:                                          */
 /*                                                                     */
 /* reviewUrl  = official Google review submission link. Opens Google's */
 /*              own review-writing interface in a new tab, where the   */
@@ -499,9 +499,8 @@ export const reviewHighlights = [
 /*              customers.                                             */
 /* profileUrl = official Google Business Profile link.                 */
 /*                                                                     */
-/* Published reviews are read back from this same profile through the  */
-/* official Google Places API (see /api/google-reviews) and shown on   */
-/* both pages. Owner replies are never displayed anywhere.             */
+/* These are LINKS only: /api/google-reviews still reads one Place ID  */
+/* for both cities. Owner replies are never displayed anywhere.        */
 /* ------------------------------------------------------------------ */
 export type CityKey = "agadir" | "marrakech";
 
@@ -510,14 +509,15 @@ export interface CityGoogleConfig {
   profileUrl: string;
 }
 
-const singleProfileConfig: CityGoogleConfig = {
-  reviewUrl: GOOGLE_REVIEW_URL,
-  profileUrl: GOOGLE_PROFILE_URL,
-};
-
 export const cityGoogleConfig: Record<CityKey, CityGoogleConfig> = {
-  agadir: singleProfileConfig,
-  marrakech: singleProfileConfig,
+  agadir: {
+    reviewUrl: GOOGLE_REVIEW_URL,
+    profileUrl: GOOGLE_PROFILE_URL,
+  },
+  marrakech: {
+    reviewUrl: MARRAKECH_GOOGLE_REVIEW_URL,
+    profileUrl: MARRAKECH_GOOGLE_PROFILE_URL,
+  },
 };
 
 /* ------------------------------------------------------------------ */

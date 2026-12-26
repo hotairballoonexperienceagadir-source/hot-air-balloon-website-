@@ -15,13 +15,15 @@
    the button to the localized dict.galleryGrid.less label to return
    to the initial 8 photo display.
 
-   Every tile still opens the Google Business Profile in a new tab. */
+   Every tile opens the Google Business Profile of its own destination
+   (city prop) in a new tab. */
 
 import Image from "next/image";
 import { useState } from "react";
 import { ChevronDown, ChevronUp, ExternalLink, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { GOOGLE_BUSINESS_PROFILE_URL, galleryItems, type GalleryItem } from "@/lib/gallery";
+import { galleryItems, type GalleryItem } from "@/lib/gallery";
+import { cityGoogleConfig, type CityKey } from "@/lib/site";
 import { useI18n } from "@/lib/i18n/context";
 import { tpl } from "@/lib/i18n/format";
 
@@ -30,7 +32,13 @@ const INITIAL_VISIBLE_COUNT = 8;
 
 /* items defaults to the Agadir gallery so the Agadir homepage keeps its
  * exact previous behavior; the Marrakech page passes its own collection. */
-export function GalleryGrid({ items = galleryItems }: { items?: GalleryItem[] }) {
+export function GalleryGrid({
+  items = galleryItems,
+  city = "agadir",
+}: {
+  items?: GalleryItem[];
+  city?: CityKey;
+}) {
   const { dict } = useI18n();
   const [expanded, setExpanded] = useState(false);
   const hasMore = items.length > INITIAL_VISIBLE_COUNT;
@@ -44,7 +52,7 @@ export function GalleryGrid({ items = galleryItems }: { items?: GalleryItem[] })
         {visibleItems.map((item) => (
           <a
             key={item.src}
-            href={GOOGLE_BUSINESS_PROFILE_URL}
+            href={cityGoogleConfig[city].profileUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={tpl(dict.galleryGrid.tileAria, { caption: item.caption ?? item.alt ?? dict.galleryGrid.imageAlt })}

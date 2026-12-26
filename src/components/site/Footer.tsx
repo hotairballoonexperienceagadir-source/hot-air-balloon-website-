@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { site, waLink } from "@/lib/site";
+import { cityGoogleConfig, site, waLink } from "@/lib/site";
 import { pagePaths } from "@/lib/i18n/config";
 import { formatPrice, tpl } from "@/lib/i18n/format";
 import type { Dictionary, SiteContent } from "@/lib/i18n/types";
@@ -78,6 +78,7 @@ export function Footer({
           },
   };
 
+  const googleProfileUrl = cityGoogleConfig[variant === "home" ? "agadir" : "marrakech"].profileUrl;
   const homeMessage = variant === "marrakech" ? marrakech.waMessage : agadir.waMessage;
 
   return (
@@ -206,7 +207,7 @@ export function Footer({
                 { href: "#reviews", label: dict.footer.guestReviews },
                 { href: "#faq", label: dict.footer.faq },
                 { href: "#book", label: dict.footer.bookYourFlight },
-                { href: site.googleReviewsUrl, label: dict.footer.googleBusinessProfile, external: true },
+                { href: googleProfileUrl, label: dict.footer.googleBusinessProfile, external: true },
               ].map((link) => (
                 <li key={link.label}>
                   <a
