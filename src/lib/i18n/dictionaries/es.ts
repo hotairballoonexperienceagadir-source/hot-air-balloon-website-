@@ -275,6 +275,7 @@ export const es: Dictionary = {
     titleMarrakech: "Lo que dicen nuestros viajeros en Marrakech",
     viewOnGoogle: "Ver en Google",
     googleReviewsCount: "{n} opiniones en Google",
+    googleReviewsCountOne: "{n} opinión en Google",
     onGoogleProfile: "en la ficha de Google Business",
     writeReview: "Escribir una opinión en Google",
     ratingBadgeAria:
@@ -283,6 +284,7 @@ export const es: Dictionary = {
     profileAria: "Abrir nuestra ficha de Google Business para leer todas las opiniones",
     summaryLabel: "Resumen de opiniones",
     basedOnCount: "Basado en {n} opiniones en Google",
+    basedOnCountOne: "Basado en {n} opinión en Google",
     basedOnVerified: "Basado en opiniones verificadas de Google",
     viewProfile: "Ver nuestra ficha de Google Business",
     flownWithUs: "¿Has volado con nosotros?",

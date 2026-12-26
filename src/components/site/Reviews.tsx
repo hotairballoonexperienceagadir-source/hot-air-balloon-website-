@@ -8,7 +8,7 @@ import {
   cityGoogleConfig,
   type CityKey,
 } from "@/lib/site";
-import { verifiedReviews } from "@/lib/verified-reviews";
+import { marrakechVerifiedReviews, verifiedReviews } from "@/lib/verified-reviews";
 import { useI18n } from "@/lib/i18n/context";
 import { formatRating, tpl } from "@/lib/i18n/format";
 import { GoogleIcon, Stars } from "./icons";
@@ -24,12 +24,11 @@ import { GoogleIcon, Stars } from "./icons";
  *   from the official Google Places API via /api/google-reviews when it
  *   answers with source "google-places-api". A response is never presented
  *   as Google data unless it genuinely came from Google.
- * - 2. VERIFIED (Agadir homepage only): while the live integration is not
- *   configured, the section shows the verified word for word copy of our
- *   real Google reviews from src/lib/verified-reviews.ts. Average rating
- *   and review count are always computed from that data, never hardcoded.
- *   The Marrakech page never uses the verified copy: it keeps showing an
- *   honest "Read our reviews on Google" link state instead.
+ * - 2. VERIFIED: while the live integration is not configured, the section
+ *   shows the verified word for word copy of the real Google reviews of
+ *   THIS destination from src/lib/verified-reviews.ts (one array per
+ *   destination, never mixed). Average rating and review count are always
+ *   computed from that data, never hardcoded.
  *
  * Integrity rules enforced here:
  *   - No review is ever invented, filtered to look better than it is, or
@@ -103,8 +102,12 @@ function formatRelativeReviewDate(
  * Average and count are computed from the data at call time so they can
  * never drift from the array, and relative dates are computed at render
  * time so they never go stale. */
-function buildVerifiedReviewsState(dateLabels: Parameters<typeof formatRelativeReviewDate>[1]): ReviewsState {
-  const reviews = verifiedReviews.map((review) => ({
+function buildVerifiedReviewsState(
+  city: CityKey,
+  dateLabels: Parameters<typeof formatRelativeReviewDate>[1],
+): ReviewsState {
+  const source = city === "agadir" ? verifiedReviews : marrakechVerifiedReviews;
+  const reviews = source.map((review) => ({
     name: review.author,
     rating: review.rating,
     text: review.text,
@@ -121,14 +124,13 @@ function buildVerifiedReviewsState(dateLabels: Parameters<typeof formatRelativeR
 }
 
 export function Reviews({ city = "agadir" }: { city?: CityKey }) {
-  const { dict, content } = useI18n();
+  const { locale, dict, content } = useI18n();
   const t = dict.reviews;
 
-  /* For Agadir the state starts from the verified reviews so real content
-   * renders immediately (SSR included). For Marrakech it stays null until
-   * live Google data arrives: no cards, only the honest Google links. */
+  /* The state starts from the verified reviews of this destination so real
+   * content renders immediately (SSR included). */
   const [data, setData] = useState<ReviewsState | null>(() =>
-    city === "agadir" ? buildVerifiedReviewsState(t.dates) : null,
+    buildVerifiedReviewsState(city, t.dates),
   );
   const [showAllReviews, setShowAllReviews] = useState(false);
 
@@ -235,17 +237,17 @@ export function Reviews({ city = "agadir" }: { city?: CityKey }) {
               href={google.profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={tpl(t.ratingBadgeAria, { rating: formatRating(data.rating, content.locale) })}
+              aria-label={tpl(t.ratingBadgeAria, { rating: formatRating(data.rating, locale) })}
               className="mt-4 inline-flex flex-wrap items-center justify-center gap-3 rounded-2xl bg-white px-5 py-3 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
             >
               <GoogleIcon className="h-6 w-6" />
               <span className="font-display text-3xl font-bold text-foreground">
-                {formatRating(data.rating, content.locale)}
-              </span>
-              <Stars className="text-gold-500" />
+                {formatRating(data.rating, locale)}
+              </span>{" "}
+              <Stars className="text-gold-500" />{" "}
               {data.reviewCount !== null ? (
                 <span className="text-sm text-muted-foreground">
-                  {tpl(t.googleReviewsCount, { n: data.reviewCount })}
+                  {tpl(data.reviewCount === 1 ? t.googleReviewsCountOne : t.googleReviewsCount, { n: data.reviewCount })}
                 </span>
               ) : (
                 <span className="text-sm text-muted-foreground">{t.onGoogleProfile}</span>
@@ -318,13 +320,13 @@ export function Reviews({ city = "agadir" }: { city?: CityKey }) {
                     <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{t.summaryLabel}</p>
                     <div className="mt-4 flex items-end gap-3">
                       <span className="font-display text-5xl font-bold leading-none text-foreground">
-                        {formatRating(data.rating, content.locale)}
+                        {formatRating(data.rating, locale)}
                       </span>
                       <div className="pb-1">
                         <Stars className="text-gold-500" />
                         <p className="mt-1 text-xs text-muted-foreground">
                           {data.reviewCount !== null
-                            ? tpl(t.basedOnCount, { n: data.reviewCount })
+                            ? tpl(data.reviewCount === 1 ? t.basedOnCountOne : t.basedOnCount, { n: data.reviewCount })
                             : t.basedOnVerified}
                         </p>
                       </div>
@@ -433,10 +435,9 @@ export function Reviews({ city = "agadir" }: { city?: CityKey }) {
             </div>
           </>
         ) : (
-          /* Honest state whenever no review data is available (loading,
-           * integration not configured on Marrakech, or API failure with no
-           * verified copy for this destination): no review cards, no
-           * invented content, only the genuine Google links. */
+          /* Honest state whenever no review data is available (no verified
+           * copy for this destination): no review cards, no invented
+           * content, only the genuine Google links. */
           <div className="mx-auto mt-12 max-w-md">
             <div className="rounded-2xl bg-white p-6 text-center shadow-sm md:p-8">
               <GoogleIcon className="mx-auto h-8 w-8" />

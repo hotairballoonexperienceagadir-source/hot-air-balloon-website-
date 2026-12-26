@@ -171,6 +171,11 @@ public/images/                       all site images
    Classic Low Cost.
 4. **Reviews integrity.** Reviews are only ever READ from Google. Never
    invent, filter, reorder for vanity, or synthesize owner replies.
+   The displayed copies live in `src/lib/verified-reviews.ts`, newest
+   first, one array per destination: `verifiedReviews` (Agadir pages
+   only) and `marrakechVerifiedReviews` (Marrakech pages only). Count and
+   average are computed from them. Review texts are copied exactly, so
+   they are exempt from the dash and apostrophe rules (rule 2).
 5. **Do not regress the header behaviors** (section 7) or the
    ExperienceSlideshow contract (section 8).
 6. **Sticky footer.** Page root uses `min-h-screen flex flex-col` and the
@@ -419,17 +424,19 @@ instantly, no controls rendered. Do not make it rotate on screen.
 Owner decision 2026-12-26: leave these as they are until the owner asks.
 
 - **Marrakech ratings stay as they are.** The "5.0" texts, stars and
-  reviews section copy on the Marrakech pages are kept, although the new
-  Marrakech Google profile may have no reviews yet. Do not enable the
+  reviews section copy on the Marrakech pages are kept. The Marrakech
+  Google profile has 1 review as of 2026-12-26. Do not enable the
   reviews API for Marrakech and do not add a Marrakech Place ID. Warning:
   the API reads one `GOOGLE_PLACE_ID` for both cities, so configuring it
   for Agadir would also show Agadir reviews on the Marrakech pages.
-- **"5,0" on the English Agadir page.** The reviews section shows "5,0"
-  instead of "5.0": Reviews.tsx reads `content.locale`, which is not part
-  of the client content (`ClientContent`), so `formatRating` gets no locale.
+- **Review dates freeze at build time.** The relative dates ("today",
+  "1 month ago") are computed from the ISO dates in verified-reviews.ts,
+  but the pages are prerendered and the date spans use
+  `suppressHydrationWarning`, so visitors see the label of the last build
+  until the next deploy.
 - **Typecheck errors.** `tsc --noEmit` fails in examples/websocket,
   BookingModalLazy.tsx, ContactModal.tsx, ContactModalLazy.tsx,
-  Reviews.tsx (the "5,0" bug above), src/lib/db.ts, src/lib/weather.ts,
+  src/lib/db.ts, src/lib/weather.ts,
   src/lib/i18n/content/{en,fr,de,es}.ts and vite.config.ts. The builds
   skip type validation, so they still pass.
 - **Outdated comments in src/app/api/google-reviews/route.ts.** They still

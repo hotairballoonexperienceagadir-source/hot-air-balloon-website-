@@ -276,6 +276,7 @@ export interface Dictionary {
     titleMarrakech: string;
     viewOnGoogle: string;
     googleReviewsCount: string;
+    googleReviewsCountOne: string;
     onGoogleProfile: string;
     writeReview: string;
     ratingBadgeAria: string;
@@ -283,6 +284,7 @@ export interface Dictionary {
     profileAria: string;
     summaryLabel: string;
     basedOnCount: string;
+    basedOnCountOne: string;
     basedOnVerified: string;
     viewProfile: string;
     flownWithUs: string;

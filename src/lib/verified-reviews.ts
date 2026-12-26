@@ -10,7 +10,9 @@
  *   - The average rating and the review count shown on the website are
  *     always computed from this array, never hardcoded elsewhere.
  *   - The official Google links live exactly once in src/lib/site.ts
- *     (GOOGLE_PROFILE_URL and GOOGLE_REVIEW_URL); do not add URLs here.
+ *     (cityGoogleConfig); do not add URLs here.
+ *   - One array per destination, never mixed: verifiedReviews holds the
+ *     Agadir profile reviews, marrakechVerifiedReviews the Marrakech ones.
  */
 
 export interface VerifiedReview {
@@ -22,7 +24,23 @@ export interface VerifiedReview {
   source: "google";
 }
 
+/* Agadir Google profile: rendered on the Agadir pages only. */
 export const verifiedReviews: VerifiedReview[] = [
+  {
+    author: "Anna Adamska",
+    rating: 5,
+    text: "An unforgettable experience! Floating over the Agadir countryside at sunrise was truly magical. The crew was super professional, friendly, and made us feel completely safe the entire time. Seeing the Atlas Mountains in the distance from the sky is something I'll never forget. Definitely the highlight of our trip to Morocco—highly recommend!",
+    date: "2026-12-26",
+    source: "google",
+  },
+  {
+    author: "HASNA ER RAQQADY",
+    rating: 5,
+    text: "Amazing experience! Everything was perfectly organized, the views were breathtaking, and the team was wonderful. Truly unforgettable! Highly recommended!",
+    /* Approximate: Google showed "5 weeks ago" on 2026-12-26. */
+    date: "2026-11-21",
+    source: "google",
+  },
   {
     author: "Mohamed Ouhammi",
     rating: 5,
@@ -35,6 +53,17 @@ export const verifiedReviews: VerifiedReview[] = [
     rating: 5,
     text: "Amazing air balloon ride over Agadir with sunrise view! Professional pilot and take us for a safe flight! Also it serves us a Great breakfast!!",
     date: "2026-10-30",
+    source: "google",
+  },
+];
+
+/* Marrakech Google profile: rendered on the Marrakech pages only. */
+export const marrakechVerifiedReviews: VerifiedReview[] = [
+  {
+    author: "Youssef ER-raqqady",
+    rating: 5,
+    text: "We had a wonderful hot air balloon experience in Marrakech! Everything was well organised, the views at sunrise were absolutely beautiful, and the breakfast was delicious. The whole experience was unforgettable. Highly recommended!",
+    date: "2026-12-26",
     source: "google",
   },
 ];
